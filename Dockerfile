@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Install Python deps to a target directory (no system pollution)
 COPY requirements.txt .
-RUN pip install --no-cache-dir --user --target=/app/pylibs -r requirements.txt
+RUN pip install --no-cache-dir --target=/app/pylibs -r requirements.txt
 
 # ---- Stage 2: Runner ----
 FROM python:3.12-slim AS runner
