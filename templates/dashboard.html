@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="dashboard" data-view="{{ active_view }}">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-icon logo-sm">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M13 2L4.5 12.5h6L9.5 22 19 11.5h-6L13 2z" fill="white"/>
+        </svg>
+      </div>
+      <div>
+        <div class="sidebar-brand">maxmod <span>panel</span></div>
+        <div class="sidebar-sub">{{ g.translations.tagline }}</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="/dashboard/overview" class="nav-item {% if active_view == 'overview' %}active{% endif %}" data-view="overview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="9" rx="1"/>
+          <rect x="14" y="3" width="7" height="5" rx="1"/>
+          <rect x="14" y="12" width="7" height="9" rx="1"/>
+          <rect x="3" y="16" width="7" height="5" rx="1"/>
+        </svg>
+        <span>{{ g.translations.overview }}</span>
+      </a>
+
+      {% if g.user and g.user.role == 'OWNER' %}
+      <a href="/dashboard/users" class="nav-item {% if active_view == 'users' %}active{% endif %}" data-view="users">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>{{ g.translations.users }}</span>
+      </a>
+      {% endif %}
+
+      <a href="/dashboard/packages" class="nav-item {% if active_view == 'packages' %}active{% endif %}" data-view="packages">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/>
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+          <line x1="12" y1="22.08" x2="12" y2="12"/>
+        </svg>
+        <span>{{ g.translations.packages }}</span>
+      </a>
+
+      <a href="/dashboard/apps" class="nav-item {% if active_view == 'apps' %}active{% endif %}" data-view="apps">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="16 18 22 12 16 6"/>
+          <polyline points="8 6 2 12 8 18"/>
+        </svg>
+        <span>{{ g.translations.apps }}</span>
+      </a>
+
+      <a href="/dashboard/domains" class="nav-item {% if active_view == 'domains' %}active{% endif %}" data-view="domains">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <span>{{ g.translations.domains }}</span>
+      </a>
+
+      {% if g.user and g.user.role == 'OWNER' %}
+      <a href="/dashboard/stats" class="nav-item {% if active_view == 'stats' %}active{% endif %}" data-view="stats">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <span>{{ g.translations.stats }}</span>
+      </a>
+      {% endif %}
+
+      <a href="/dashboard/settings" class="nav-item {% if active_view == 'settings' %}active{% endif %}" data-view="settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>{{ g.translations.settings }}</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sys-status">
+        <span class="sys-dot"></span>
+        <span>{% if g.locale == 'ar' %}النظام يعمل{% else %}System Online{% endif %}</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu-btn" id="mobile-menu-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <h2 class="page-title" id="page-title">{{ g.translations.overview }}</h2>
+
+      <div class="topbar-actions">
+        <div class="locale-toggle locale-toggle-sm">
+          <button data-locale="ar" class="{% if g.locale == 'ar' %}active{% endif %}">ع</button>
+          <button data-locale="en" class="{% if g.locale == 'en' %}active{% endif %}">EN</button>
+        </div>
+
+        <div class="user-menu">
+          <button class="user-trigger" id="user-trigger">
+            <div class="avatar">{{ g.user.username[0:2] | upper }}</div>
+            <div class="user-info">
+              <div class="user-name">{{ g.user.username }}</div>
+              <div class="user-role">{{ g.translations['owner' if g.user.role == 'OWNER' else 'user'] }}</div>
+            </div>
+          </button>
+          <div class="user-dropdown hidden" id="user-dropdown">
+            <button class="dropdown-item" id="logout-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              {{ g.translations.logout }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content" id="content">
+      <!-- View content rendered by JS based on data-view -->
+    </div>
+  </main>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<div class="modal-backdrop hidden" id="modal-backdrop">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+  window.__ACTIVE_VIEW__ = "{{ active_view }}";
+  window.__IS_OWNER__ = {% if g.user and g.user.role == 'OWNER' %}true{% else %}false{% endif %};
+  window.__USER_ID__ = "{{ g.user.id if g.user else '' }}";
+  window.__USER_PACKAGE__ = {{ user_package_json | safe }};
+</script>
+{% endblock %}

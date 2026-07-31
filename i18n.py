@@ -1,0 +1,221 @@
+"""
+Maxmod Panel - Bilingual translations (Arabic + English)
+"""
+TRANSLATIONS = {
+    'ar': {
+        # Brand
+        'brand': 'maxmod panel',
+        'tagline': 'منصة استضافة Node.js الاحترافية',
+
+        # Auth
+        'login': 'تسجيل الدخول',
+        'logout': 'تسجيل الخروج',
+        'username': 'اسم المستخدم',
+        'password': 'كلمة المرور',
+        'loginButton': 'دخول',
+        'invalidCredentials': 'بيانات غير صحيحة',
+        'accountSuspended': 'الحساب موقوف',
+        'error': 'حدث خطأ',
+        'welcomeBack': 'مرحبًا بعودتك',
+
+        # Sidebar / Nav
+        'overview': 'نظرة عامة',
+        'users': 'المستخدمون',
+        'packages': 'الباقات',
+        'apps': 'التطبيقات',
+        'domains': 'النطاقات',
+        'stats': 'الإحصائيات',
+        'settings': 'الإعدادات',
+
+        # Overview
+        'platformOverview': 'نظرة عامة على المنصة',
+        'totalUsers': 'إجمالي المستخدمين',
+        'activeApps': 'التطبيقات النشطة',
+        'totalApps': 'إجمالي التطبيقات',
+        'ramUsage': 'استهلاك الرام',
+        'diskUsage': 'استهلاك المساحة',
+        'cpuUsage': 'استهلاك المعالج',
+        'yourResources': 'مواردك',
+        'packageResources': 'موارد باقتك',
+        'godMode': 'وضع GOD — لا حدود',
+
+        # Users
+        'createUser': 'إنشاء مستخدم',
+        'editUser': 'تعديل المستخدم',
+        'deleteUser': 'حذف المستخدم',
+        'suspend': 'إيقاف',
+        'activate': 'تفعيل',
+        'search': 'بحث...',
+        'role': 'الدور',
+        'status': 'الحالة',
+        'package': 'الباقة',
+        'active': 'نشط',
+        'suspended': 'موقوف',
+        'owner': 'مالك',
+        'user': 'مستخدم',
+        'confirmDelete': 'هل أنت متأكد من الحذف؟',
+
+        # Apps
+        'createApp': 'إنشاء تطبيق',
+        'appName': 'اسم التطبيق',
+        'nodeVersion': 'إصدار Node.js',
+        'repoUrl': 'رابط المستودع (اختياري)',
+        'start': 'تشغيل',
+        'stop': 'إيقاف',
+        'restart': 'إعادة تشغيل',
+        'delete': 'حذف',
+        'noApps': 'لا توجد تطبيقات بعد',
+        'appLimitReached': 'وصلت للحد الأقصى من التطبيقات',
+        'ramLimitReached': 'لا توجد رام كافية',
+        'diskLimitReached': 'لا توجد مساحة كافية',
+        'port': 'المنفذ',
+        'running': 'يعمل',
+        'stopped': 'متوقف',
+
+        # Domains
+        'createDomain': 'إنشاء نطاق',
+        'hostname': 'اسم المضيف',
+        'domainType': 'نوع النطاق',
+        'railwayAuto': 'تلقائي (Railway)',
+        'customDomain': 'نطاق مخصص',
+        'linkToApp': 'ربط بتطبيق',
+        'setPrimary': 'تعيين كرئيسي',
+        'ssl': 'SSL',
+        'visitDomain': 'زيارة الموقع',
+        'noDomains': 'لا توجد نطاقات بعد',
+        'primary': 'رئيسي',
+
+        # Settings
+        'profile': 'الملف الشخصي',
+        'preferences': 'التفضيلات',
+        'language': 'اللغة',
+        'theme': 'السمة',
+        'dark': 'داكن',
+        'light': 'فاتح',
+        'saveChanges': 'حفظ التغييرات',
+
+        # Units
+        'mb': 'ميجابايت',
+        'gb': 'جيجابايت',
+        'unlimited': 'غير محدود',
+        'used': 'مستخدم',
+        'of': 'من',
+        'free': 'متبقي',
+
+        # Misc
+        'add': 'إضافة',
+        'cancel': 'إلغاء',
+        'close': 'إغلاق',
+        'loading': 'جاري التحميل...',
+        'noData': 'لا توجد بيانات',
+        'actions': 'إجراءات',
+        'createdAt': 'تاريخ الإنشاء',
+    },
+    'en': {
+        'brand': 'maxmod panel',
+        'tagline': 'Professional Node.js Hosting Platform',
+
+        'login': 'Sign In',
+        'logout': 'Sign Out',
+        'username': 'Username',
+        'password': 'Password',
+        'loginButton': 'Sign In',
+        'invalidCredentials': 'Invalid credentials',
+        'accountSuspended': 'Account suspended',
+        'error': 'An error occurred',
+        'welcomeBack': 'Welcome back',
+
+        'overview': 'Overview',
+        'users': 'Users',
+        'packages': 'Packages',
+        'apps': 'Applications',
+        'domains': 'Domains',
+        'stats': 'Statistics',
+        'settings': 'Settings',
+
+        'platformOverview': 'Platform Overview',
+        'totalUsers': 'Total Users',
+        'activeApps': 'Active Apps',
+        'totalApps': 'Total Apps',
+        'ramUsage': 'RAM Usage',
+        'diskUsage': 'Disk Usage',
+        'cpuUsage': 'CPU Usage',
+        'yourResources': 'Your Resources',
+        'packageResources': 'Package Resources',
+        'godMode': 'GOD Mode — No Limits',
+
+        'createUser': 'Create User',
+        'editUser': 'Edit User',
+        'deleteUser': 'Delete User',
+        'suspend': 'Suspend',
+        'activate': 'Activate',
+        'search': 'Search...',
+        'role': 'Role',
+        'status': 'Status',
+        'package': 'Package',
+        'active': 'Active',
+        'suspended': 'Suspended',
+        'owner': 'Owner',
+        'user': 'User',
+        'confirmDelete': 'Are you sure you want to delete?',
+
+        'createApp': 'Create App',
+        'appName': 'App Name',
+        'nodeVersion': 'Node.js Version',
+        'repoUrl': 'Repo URL (optional)',
+        'start': 'Start',
+        'stop': 'Stop',
+        'restart': 'Restart',
+        'delete': 'Delete',
+        'noApps': 'No apps yet',
+        'appLimitReached': 'App limit reached',
+        'ramLimitReached': 'Not enough RAM',
+        'diskLimitReached': 'Not enough disk space',
+        'port': 'Port',
+        'running': 'Running',
+        'stopped': 'Stopped',
+
+        'createDomain': 'Create Domain',
+        'hostname': 'Hostname',
+        'domainType': 'Domain Type',
+        'railwayAuto': 'Auto (Railway)',
+        'customDomain': 'Custom Domain',
+        'linkToApp': 'Link to App',
+        'setPrimary': 'Set as Primary',
+        'ssl': 'SSL',
+        'visitDomain': 'Visit Domain',
+        'noDomains': 'No domains yet',
+        'primary': 'Primary',
+
+        'profile': 'Profile',
+        'preferences': 'Preferences',
+        'language': 'Language',
+        'theme': 'Theme',
+        'dark': 'Dark',
+        'light': 'Light',
+        'saveChanges': 'Save Changes',
+
+        'mb': 'MB',
+        'gb': 'GB',
+        'unlimited': 'Unlimited',
+        'used': 'used',
+        'of': 'of',
+        'free': 'free',
+
+        'add': 'Add',
+        'cancel': 'Cancel',
+        'close': 'Close',
+        'loading': 'Loading...',
+        'noData': 'No data',
+        'actions': 'Actions',
+        'createdAt': 'Created At',
+    },
+}
+
+
+def get_translations(locale='ar'):
+    return TRANSLATIONS.get(locale, TRANSLATIONS['ar'])
+
+
+def t(locale, key):
+    return TRANSLATIONS.get(locale, TRANSLATIONS['ar']).get(key, key)

@@ -1,0 +1,33 @@
+# Railway configuration for maxmod-panel (Python edition)
+# Docs: https://docs.railway.app/deploy/config-as-code
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+watchPatterns = ["app.py", "db.py", "i18n.py", "templates/**", "static/**", "requirements.txt", "Dockerfile"]
+
+[deploy]
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5
+healthcheckPath = "/api/health"
+healthcheckTimeout = 100
+
+# ==========================================
+# Volume (persistent storage for SQLite DB)
+# ==========================================
+# Without a volume, the SQLite database is wiped on every redeploy.
+# This volume persists /data across deployments and restarts.
+# However — the app also auto-detects a writable path if no volume is set,
+# so it works even WITHOUT a volume attached.
+[[deploy.volume]]
+name = "maxmod-data"
+mountPath = "/data"
+size = "1GB"
+
+# ==========================================
+# Environment variables (all optional — app auto-detects):
+# ==========================================
+# DATABASE_URL = file:/data/custom.db   <- optional, auto-detects /data
+# PORT = 8080                           <- auto-set by Railway
+# HOSTNAME = 0.0.0.0                    <- required for Railway
+# SECRET_KEY = <random>                 <- auto-generated if missing

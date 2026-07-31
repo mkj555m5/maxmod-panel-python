@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="login-screen">
+  <div class="bg-grid"></div>
+  <div class="bg-blob bg-blob-1"></div>
+  <div class="bg-blob bg-blob-2"></div>
+  <div class="bg-blob bg-blob-3"></div>
+
+  <div class="login-card">
+    <!-- Logo -->
+    <div class="login-logo">
+      <div class="logo-icon">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
+          <path d="M13 2L4.5 12.5h6L9.5 22 19 11.5h-6L13 2z" fill="white"/>
+        </svg>
+      </div>
+      <h1 class="logo-text">maxmod <span>panel</span></h1>
+      <p class="logo-tagline">{{ g.translations.tagline }}</p>
+    </div>
+
+    <!-- Form -->
+    <form id="login-form" class="login-form">
+      <div class="field">
+        <label>{{ g.translations.username }}</label>
+        <input type="text" name="username" autocomplete="username" required autofocus>
+      </div>
+      <div class="field">
+        <label>{{ g.translations.password }}</label>
+        <input type="password" name="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn-primary btn-full">
+        <span class="btn-text">{{ g.translations.loginButton }}</span>
+        <span class="btn-loader hidden"></span>
+      </button>
+    </form>
+
+    <!-- Features -->
+    <div class="login-features">
+      <div class="feat"><span class="feat-dot"></span> Node.js 22.x</div>
+      <div class="feat"><span class="feat-dot"></span> {% if g.locale == 'ar' %}باقات مرنة{% else %}Flexible Packages{% endif %}</div>
+      <div class="feat"><span class="feat-dot feat-dot-god"></span> GOD {% if g.locale == 'ar' %}باقة{% else %}Package{% endif %}</div>
+    </div>
+
+    <!-- Locale toggle -->
+    <div class="locale-toggle">
+      <button data-locale="ar" class="{% if g.locale == 'ar' %}active{% endif %}">العربية</button>
+      <button data-locale="en" class="{% if g.locale == 'en' %}active{% endif %}">English</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+{% endblock %}
